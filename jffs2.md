@@ -27,5 +27,5 @@ NandFlash 烧写根文件命令：
 从NandFlash启动jffs2，并挂载文件系统
 
     # setenv bootargs mem=128M console=ttyS0 115200 root=/dev/mtdblock1 rw rootfstype=jffs2
-    # setenv bootcmd nand read 72000000 a0000 200000\;bootm 0x72000000
+    # setenv bootcmd nand read 72000000 a0000 200000;bootm 0x72000000
     # saveenv
