@@ -49,9 +49,15 @@ TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
 
 、重新启动服务。这也是我经常疏忽的一步，当配置好tftp的配置文件后，需要重新启动一下xinetd，在终端中输入 sudo /etc/init.d/xinetd reload，重新加载一下进程，再输入 sudo /etc/init.d/xinetd restart，重启服务。记住，每次修改完配置文件后，都需要重新启动一下服务。
 
-4.tftp 你的IP
+4. tftp 客户端简单测试
+
+    $ tftp <SERVER_IP>
 
     tftp>get XXX
     tftp>put XXX
+
+5. uboot 中通过 tftp 客户端下载文件
+
+    uboot > tftp <mem_addr> <fileName>
 
 注意，在工作目录中最好使用文件，软连接貌似找不到文件......
