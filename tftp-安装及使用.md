@@ -9,11 +9,14 @@
 改为
 
     TFTP_USERNAME="tftp"
-    TFTP_DIRECTORY="/home/jezze/tftpboot"
+    TFTP_DIRECTORY="/srv/tftpboot"
     TFTP_ADDRESS="0.0.0.0:69"
     TFTP_OPTIONS="-l -c -s"
 
+TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
 配置相关服务文件。进入根目录下的etc文件夹（cd /etc/），首先看目录中有没有一个xinetd.conf文件，如果没有则新建一个，有的话查看内容，看是否与下面的一致，若不一致则修改，内容如下:
+
+    $ sudo vim /etc/xinetd.conf
 
     # Simple configuration file for xinetd
     #
@@ -28,6 +31,7 @@
 
 然后进入xinetd.d文件夹（cd xinetd.d），查看是否有一个tftp文件，如果没有就新建一个，如果有的话就查看内容是否与下面的一致，不一致则修改，内容如下：
 
+    $ sudo vim /etc/xinetd.d/tftp
     service tftp 
     { 
         socket_type = dgram 
@@ -36,7 +40,7 @@
         user = root 
         protocol = udp 
         server = /usr/sbin/in.tftpd 
-        server_args = -s /home/tftpboot 
+        server_args = -s /srv/tftpboot 
         log_on_success += PID HOST DURATION 
         log_on_failure += HOST 
     } 
@@ -49,3 +53,5 @@
 
     tftp>get XXX
     tftp>put XXX
+
+注意，在工作目录中最好使用文件，软连接貌似找不到文件......
