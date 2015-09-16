@@ -58,6 +58,6 @@ TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
 
 5. uboot 中通过 tftp 客户端下载文件
 
-    uboot > tftp <mem_addr> <fileName>
+    uboot> tftp &lt;mem_addr&gt; &lt;fileName&gt;
 
 注意，在工作目录中最好使用文件，软连接貌似找不到文件......
