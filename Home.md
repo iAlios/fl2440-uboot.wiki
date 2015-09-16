@@ -2,8 +2,8 @@ Welcome to the fl2440-uboot-2010.09 wiki!
 
   常见工具
 
-    * [jffs2](https://github.com/iAlios/fl2440-uboot-2010.09/wiki/jffs2)
-    * [tftp](https://github.com/iAlios/fl2440-uboot-2010.09/wiki/tftp)
+    * [jffs2] (https://github.com/iAlios/fl2440-uboot-2010.09/wiki/jffs2)
+    * [tftp] (https://github.com/iAlios/fl2440-uboot-2010.09/wiki/tftp)
 
 安装 kernel 和 文件系统
 
