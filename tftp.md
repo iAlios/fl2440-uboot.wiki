@@ -54,6 +54,7 @@ TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
     $ tftp <SERVER_IP>
 
     tftp>get XXX
+
     tftp>put XXX
 
 5. uboot 中通过 tftp 客户端下载文件
