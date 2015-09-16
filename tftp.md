@@ -51,7 +51,7 @@ TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
 
 4. tftp 客户端简单测试
 
-    $ tftp <SERVER_IP>
+    $ tftp &lt;SERVER_IP&gt;
 
     tftp>get XXX
 
