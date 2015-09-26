@@ -62,3 +62,7 @@ TFTP_DIRECTORY 为工作目录，这里设置为 /srv/tftpboot 。
     uboot> tftp &lt;mem_addr&gt; &lt;fileName&gt;
 
 注意，在工作目录中最好使用文件，软连接貌似找不到文件......
+
+    uboot> tftp 0x30800000 fl2440.yaffs2
+    uboot> nand erase 0x00600000 0x0fa00000
+    uboot> nand write.yaffs2 0x30800000 0x00600000 0x1900000
