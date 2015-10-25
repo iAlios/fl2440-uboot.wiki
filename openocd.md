@@ -1,7 +1,55 @@
+对于大家拿着板子开发，为了对 nand 进行直接烧入bin文件。通过 openocd 可以直接通过 jlink 或 openjtag 等方式链接到开发板上，接着使用 openocd 打开 telnet 工具之后直接向目标板上进行烧写执行文件。
 ### openocd 架构
 
 ### openocd 配置
-openocd 进行配置
+在 openocd 执行过程中，会默认加载在当前目录中存放的 openocd.cfg 作为默认配置，因此仅仅只需修改 openocd.cfg 既可。这里使用的是 openjtag 为例进行配置，因此将 openocd/target/interface/openjtag.cfg 为模板，然后添加目标板相关的配置，操作如下：
+
+    xxxxx@vbox-ubu:~/openocd$ cp target/interface/openjtag.cfg openocd.cfg
+
+这里以 FL2440 为例进行配置，FL2440 是 s3c2440 为主芯片的开发板，因此将 s3c2440 的配置导入到 openocd.cfg 文件中：
+
+    xxxxx@vbox-ubu:~/openocd$ cat target/target/samsung_s3c2440.cfg >> openocd.cfg
+
+接下来配置 telnet, gdb 相关的端口，如下操作：
+
+    xxxxx@vbox-ubu:~/openocd$ vim openocd.cfg
+
+追加如下内容：
+
+    #telnet port
+    telnet_port 4444
+    #gdb prot
+    gdb_port 3333
+
+这时候也需要对时钟进行配置：
+
+    #jtag speed
+    jtag_rclk 500
+
+然后修改目标版本的内容 TARGETNAME ,进行如下修改：
+
+    if { [info exists TARGETNAME] } {
+       set _TARGETNAME $TARGETNAME
+    } else {
+       set _TARGETNAME fl2440
+    }
+    set _TARGETNAME $_CHIPNAME.cpu
+    target create $_TARGETNAME arm920t -endian $_ENDIAN -chain-position $_TARGETNAME -variant arm920t
+    
+    $_TARGETNAME configure -work-area-phys 0x200000 -work-area-size 0x4000 -work-area-backup 1
+
+添加 nand 操作配置
+
+    #nand configure
+    if { [info exists NANDNAME] } {
+       set _NANDNAME $NANDNAME
+    } else {
+       set _NANDNAME $_CHIPNAME.nand
+    }
+    
+    #nand configuration
+    nand device $_NANDNAME $_CHIPNAME $_TARGETNAME
+
 ### openocd 运行
 openocd 运行之后会显示如下内容：
 
