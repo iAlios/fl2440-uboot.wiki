@@ -78,7 +78,7 @@ openocd 运行之后会显示如下内容：
     Connected to 127.0.0.1.
     Escape character is '^]'.
     Open On-Chip Debugger
-    &gt; nand
+    > nand
     nand   nand check_bad_blocks bank_id [offset length]
       nand device bank_id driver target [driver_options ...]
       nand drivers   nand dump bank_id filename offset length ['oob_raw'|'oob_only']
