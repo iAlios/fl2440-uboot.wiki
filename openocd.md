@@ -104,3 +104,19 @@ openocd 运行之后会显示如下内容：
     in procedure 'nand'
 
 ##### (2) cpu 操作指令
+
+##### (3) gdb 操作指令
+先建立一个.gdbinit脚本，注意端口需要同上述配置 gdb_port 的内容一致，内容如下：
+
+        target remote localhost:3333
+        monitor arm7_9 sw_bkpts enable
+        load
+        break main
+        continue
+
+然后通过对 arm-linux-gdb 进行指定调试文件即可
+
+        $ arm-linux-gdb <elf文件>
+
+这样就能进入到 gdb 调试模式了：
+
