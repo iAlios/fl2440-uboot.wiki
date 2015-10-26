@@ -109,10 +109,10 @@ openocd 运行之后会显示如下内容：
 先建立一个.gdbinit脚本，注意端口需要同上述配置 gdb_port 的内容一致，内容如下：
 
         target remote localhost:3333
-        monitor arm7_9 sw_bkpts enable
+        monitor reset
+        monitor halt
         load
         break main
-        continue
 
 然后通过对 arm-linux-gdb 进行指定调试文件即可
 
@@ -120,3 +120,24 @@ openocd 运行之后会显示如下内容：
 
 这样就能进入到 gdb 调试模式了：
 
+    xxxx@vbox-ubu:~/fl2440/fl2440-uboot$ arm-linux-gdb build/u-boot
+    GNU gdb 6.7
+    Copyright (C) 2007 Free Software Foundation, Inc.
+    License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+    This is free software: you are free to change and redistribute it.
+    There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+    and "show warranty" for details.
+    This GDB was configured as "--host=i686-pc-linux-gnu --target=arm-linux"...
+    warning: Unable to find dynamic linker breakpoint function.
+    GDB will be unable to debug shared library initializers
+    and track explicitly loaded dynamic code.
+    0x1d3e0fb4 in ?? ()
+    JTAG tap: s3c2440.cpu tap/device found: 0x0032409d (mfg: 0x04e, part: 0x0324, ver: 0x0)
+    NOTE! DCC downloads have not been enabled, defaulting to slow memory writes. Type 'help dcc'.
+    NOTE! Severe performance degradation without fast memory access enabled. Type 'help fast'.
+    Halt timed out, wake up GDB.
+    timed out while waiting for target halted
+    in procedure 'halt'
+    Loading section .text, size 0x65ec4 lma 0x30008000
+
+这样就可以进行调试咯!!!!
